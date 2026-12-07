@@ -1,0 +1,23 @@
+:root{--bg:#f5f6f8;--surface:#fff;--ink:#16202e;--muted:#5d6878;--line:#dde1e8;--accent:#1d4ed8;--danger:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--surface:#19202a;--ink:#e8ecf2;--muted:#9aa5b5;--line:#2b3441;--accent:#7aa2ff;--danger:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:1.6rem;margin:1rem 0 .5rem}h2{font-size:1.15rem}a{color:var(--accent)}
+.container{max-width:1000px;margin:0 auto;padding:1rem}
+.topbar{display:flex;gap:1rem;align-items:center;padding:.75rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar .brand{font-weight:700;margin-right:auto;text-decoration:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:1rem 0}
+.form{display:grid;gap:.75rem}.form label,.filters label{display:grid;gap:.25rem;font-size:.9rem;color:var(--muted)}
+input,select,textarea{font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}.row>label{flex:1;min-width:160px}
+.btn{font:inherit;padding:.55rem 1rem;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;margin-top:.5rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}.link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;margin-left:.5rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.error{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger);padding:.6rem .8rem;border-radius:6px;margin:.5rem 0}
+.muted,.loading,.empty{color:var(--muted)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--surface)}
+th,td{padding:.6rem;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:99px;font-size:.8rem;border:1px solid var(--line)}
+.estado-resuelta,.estado-cerrada{border-color:#2e9e5b}.estado-en_proceso{border-color:var(--accent)}.prio-alta,.prio-critica{border-color:var(--danger)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}.stat{display:grid;margin:0}.stat strong{font-size:1.6rem}
+.detail dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}.detail dt{color:var(--muted)}.detail dd{margin:0}
+.login{min-height:100vh;display:grid;place-items:center;padding:1rem}.login .card{width:100%;max-width:380px}
