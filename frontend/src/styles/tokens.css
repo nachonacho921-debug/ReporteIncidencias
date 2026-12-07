@@ -1,0 +1,31 @@
+:root {
+  /* Paleta obligatoria */
+  --c1: rgb(245, 229, 209);
+  --c2: rgb(225, 198, 183);
+  --c3: rgb(196, 167, 161);
+  --c4: rgb(167, 139, 157);
+  --c5: rgb(123, 105, 140);
+
+  /* Derivados de la paleta (solo para legibilidad del texto) */
+  --ink: color-mix(in srgb, var(--c5) 45%, #170f1d);
+  --ink-muted: color-mix(in srgb, var(--c5) 72%, #170f1d);
+  --surface: color-mix(in srgb, var(--c1) 55%, white);
+  --line: var(--c2);
+  --line-strong: var(--c3);
+
+  /* Estados */
+  --st-reportada: var(--c3);
+  --st-asignada: var(--c4);
+  --st-proceso: var(--c5);
+  --st-resuelta: var(--ink);
+
+  /* Tipografía */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Espaciado y forma */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(60 40 70 / 6%), 0 8px 24px -12px rgb(60 40 70 / 18%);
+  --header-h: 4.5rem;
+}

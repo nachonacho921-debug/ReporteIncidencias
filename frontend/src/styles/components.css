@@ -1,0 +1,549 @@
+/* ───────── Header ───────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--header-h);
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--c1) 80%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+.header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand em {
+  font-style: italic;
+  color: var(--c5);
+}
+.brand__mark {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+.header__user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+/* ───────── Botones ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn--primary {
+  background: var(--c5);
+  color: var(--c1);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--ink);
+}
+.btn--outline {
+  background: transparent;
+  border-color: var(--c5);
+  color: var(--c5);
+}
+.btn--outline:hover:not(:disabled) {
+  background: var(--c5);
+  color: var(--c1);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  padding-inline: 0.8rem;
+}
+.btn--ghost:hover:not(:disabled) {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--c2) 60%, transparent);
+}
+.btn--block {
+  width: 100%;
+}
+
+/* ───────── Campos ───────── */
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.field__control {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field__control:focus {
+  outline: none;
+  border-color: var(--c5);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c4) 35%, transparent);
+}
+textarea.field__control {
+  min-height: 7rem;
+  resize: vertical;
+}
+.field__error {
+  font-size: 0.78rem;
+  color: var(--c5);
+  font-weight: 600;
+}
+
+/* Selector segmentado (prioridad) */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+.segmented label {
+  position: relative;
+}
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.segmented span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+.segmented input:checked + span {
+  background: var(--c5);
+  border-color: var(--c5);
+  color: var(--c1);
+}
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--c5);
+  outline-offset: 2px;
+}
+
+/* ───────── Estado ───────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--st-reportada);
+  flex: none;
+}
+.status-dot[data-status='Reportada'] {
+  border-color: var(--st-reportada);
+  background: transparent;
+}
+.status-dot[data-status='Asignada'] {
+  border-color: var(--st-asignada);
+  background: linear-gradient(90deg, var(--st-asignada) 50%, transparent 50%);
+}
+.status-dot[data-status='En proceso'] {
+  border-color: var(--st-proceso);
+  background: var(--st-proceso);
+}
+.status-dot[data-status='Resuelta'] {
+  border-color: var(--st-resuelta);
+  background: var(--st-resuelta);
+  box-shadow: 0 0 0 2px var(--c1), 0 0 0 3px var(--st-resuelta);
+}
+
+/* ───────── Prioridad ───────── */
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.priority__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.85rem;
+}
+.priority__bars i {
+  width: 4px;
+  border-radius: 1px;
+  background: var(--c2);
+  border: 1px solid var(--c3);
+}
+.priority__bars i:nth-child(1) { height: 40%; }
+.priority__bars i:nth-child(2) { height: 70%; }
+.priority__bars i:nth-child(3) { height: 100%; }
+.priority__bars i.on {
+  background: var(--c5);
+  border-color: var(--c5);
+}
+
+/* ───────── Progreso / Stepper de estados ───────── */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+}
+.stepper__step {
+  display: grid;
+  gap: 0.4rem;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+.stepper__bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c2);
+  transition: background 0.3s;
+}
+.stepper__step.is-done .stepper__bar {
+  background: var(--c4);
+}
+.stepper__step.is-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+.stepper__step.is-current .stepper__bar {
+  background: var(--c5);
+}
+.stepper--interactive .stepper__step {
+  padding: 0.5rem;
+  margin: -0.5rem;
+  border-radius: var(--radius-sm);
+}
+.stepper--interactive button.stepper__step:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--c2) 50%, transparent);
+}
+.stepper--interactive button.stepper__step:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ───────── Tarjeta de incidencia (reportante) ───────── */
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.card:hover {
+  border-color: var(--c3);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.card__title {
+  font-size: 1.2rem;
+}
+.card__id {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+.card__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.5rem;
+  font-size: 0.85rem;
+}
+.meta__label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.meta__value {
+  font-weight: 500;
+}
+
+/* ───────── Estadísticas ───────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.stat {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.stat__value {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 1;
+}
+.stat__label {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.stat--total {
+  background: var(--c5);
+  border-color: var(--c5);
+  color: var(--c1);
+}
+.stat--total .stat__label {
+  color: var(--c2);
+}
+
+/* ───────── Indicador diario ───────── */
+.daily {
+  padding: 1.3rem 1.4rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.daily__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+.daily__number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--c5);
+}
+.daily__bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 0.45rem;
+  height: 4.5rem;
+  margin-top: 1.1rem;
+}
+.daily__col {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  align-content: end;
+  height: 100%;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+.daily__bar {
+  width: 100%;
+  min-height: 4px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--c3);
+  transition: height 0.4s;
+}
+.daily__col.is-today .daily__bar {
+  background: var(--c5);
+}
+.daily__col.is-today {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ───────── Filtros ───────── */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: end;
+}
+.filters .field {
+  flex: 1 1 9rem;
+}
+
+/* ───────── Lista admin ───────── */
+.rows {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 1rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.2s, background 0.2s;
+}
+.row:hover {
+  border-color: var(--c3);
+}
+.row.is-selected {
+  border-color: var(--c5);
+  background: color-mix(in srgb, var(--c2) 35%, var(--surface));
+  box-shadow: inset 3px 0 0 var(--c5);
+}
+.row__title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row__sub {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* ───────── Panel de detalle ───────── */
+.detail {
+  display: grid;
+  gap: 1.4rem;
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.detail__section {
+  display: grid;
+  gap: 0.7rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.detail__desc {
+  font-size: 0.95rem;
+}
+.detail__assign {
+  display: flex;
+  gap: 0.6rem;
+  align-items: end;
+}
+.detail__assign .field {
+  flex: 1;
+}
+.empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+
+/* ───────── Modal ───────── */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
+  backdrop-filter: blur(3px);
+  animation: fade 0.2s;
+}
+.modal__panel {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--c1);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 60px -20px rgb(30 15 40 / 45%);
+  animation: rise 0.25s;
+}
+.modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat--total {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .container {
+    width: min(1120px, 100% - 2rem);
+  }
+  .card__meta {
+    grid-template-columns: 1fr;
+  }
+  .modal__panel {
+    padding: 1.4rem;
+  }
+  .detail__assign {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
